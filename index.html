@@ -96,6 +96,11 @@
       transition: border-color 0.3s, background-color 0.3s;
     }
     .featured-book { border-left: 5px solid var(--accent); }
+    /* Journalism archive: one even, evenly spaced column of story cards */
+    .story-list { display: flex; flex-direction: column; gap: 20px; }
+    .story-list .card { margin-bottom: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .story-list .card p { width: 100%; }
+    .story-list .btn { margin-right: 0; margin-top: 14px; }
     .badge {
       display: inline-block;
       background: #e6f0fa;
@@ -133,6 +138,11 @@
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .card { padding: 18px; }
+      .story-list .btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -191,6 +201,24 @@
     <h2>Community Journalism Archive (Lowveld Checkpoint &amp; Features)</h2>
     <p style="margin-bottom: 15px; color: var(--muted);">Selected community reporting from Zaka, Jichidza, and the Lowveld covering education, road safety, humanitarian relief, and rural governance.</p>
 
+    <div class="story-list">
+
+    <article class="card">
+      <span class="badge badge-accent">Health &amp; Governance &bull; Masvingo Province</span>
+      <h3>Double Standards and Welfare Strains: Inside the Administrative Grievances Rocking Masvingo’s Rural Health Institutions</h3>
+      <p class="meta">By Lawson Chiwara | Lowveld Checkpoint &bull; <time datetime="2026-11-30">November 30, 2026</time></p>
+      <p>An investigation into concerns over staff accommodation, night-duty transport, ambulance use, attendance enforcement and student welfare at Ndanga District Hospital, Neshuro District Hospital and Silveira School of Nursing. The report records the right-of-reply attempts made to provincial and institutional authorities and separates allegations from established facts.</p>
+      <a href="articles/masvingo-rural-health.html" class="btn btn-outline">Read Full Article &rarr;</a>
+    </article>
+
+    <article class="card">
+      <span class="badge">Politics &amp; Analysis &bull; Zaka</span>
+      <h3>Beyond the Slogans: What Reaction to Chamisa’s ‘New Era’ Post Reveals About Opposition Politics</h3>
+      <p class="meta">By Lawson Chiwara | Lowveld Checkpoint &bull; <time datetime="2026-11-20">November 20, 2026</time></p>
+      <p><strong>ZAKA</strong> — Analysis of the supporter and critic reaction to Nelson Chamisa’s five-word “DAWN OF A NEW ERA” post on X, and what the response shows about the gap between political attention and demonstrable organisation, and what it could mean for communities such as Zaka and Chiredzi.</p>
+      <a href="articles/chamisa-new-era-analysis.html" class="btn btn-outline">Read Full Article &rarr;</a>
+    </article>
+
     <article class="card">
       <span class="badge badge-accent">Featured Safety Report &bull; Zaka</span>
       <h3>Distracted Walking Blamed for Teen's Tragic Death</h3>
@@ -202,18 +230,20 @@
     <article class="card">
       <span class="badge">Zaka North &bull; Local Governance &amp; Education</span>
       <h3>Vacate Schools Boundaries — Chief Ndanga Gives Ultimatum to Residents</h3>
-      <p class="meta">By Lawson Chiwara &bull; Lowveld Checkpoint</p>
+      <p class="meta">By Lawson Chiwara | Lowveld Checkpoint &bull; <time datetime="2026-09-13">September 13, 2026</time></p>
       <p><strong>ZAKA NORTH</strong> — Chief Ndanga has warned villagers living inside land reserved for schools and other public institutions to move out, as traditional leaders and council officials enforce a 24-metre institutional boundary buffer. Several households near Danda Primary and Secondary schools are resisting, and some say the land is theirs and the schools have encroached. Survey teams are mapping the affected boundaries, and a six-month survey report will guide the way forward.</p>
-      <a href="https://whatsapp.com/channel/0029VbB8kzgA89MdDHj21P3Q" target="_blank" rel="noopener" class="btn btn-outline">Follow on WhatsApp Channel &rarr;</a>
+      <a href="articles/chief-ndanga-school-boundaries.html" class="btn btn-outline">Read Full Article &rarr;</a>
     </article>
 
     <article class="card">
       <span class="badge">Danda Village &bull; Development &amp; Jobs</span>
       <h3>Danda Quarry Project Creates Jobs and Development in Zaka</h3>
-      <p class="meta">By Lawson Chiwara &bull; Lowveld Checkpoint</p>
+      <p class="meta">By Lawson Chiwara | Lowveld Checkpoint &bull; <time datetime="2026-09-12">September 12, 2026</time></p>
       <p><strong>DANDA VILLAGE</strong> — Mahwenje Mining plans to invest about US$2 million in a quarry in Danda Village, Zaka North. The project has approval from the Environmental Management Agency, Zaka Rural District Council, traditional leaders and residents, and is now in site mapping. It is expected to cut building costs in Ndanga, Bvukururu and Jerera, give local youth first priority for jobs, and fund a school classroom block, a teacher's cottage and an access road. Community benefit terms are still under negotiation.</p>
-      <a href="https://whatsapp.com/channel/0029VbB8kzgA89MdDHj21P3Q" target="_blank" rel="noopener" class="btn btn-outline">Follow on WhatsApp Channel &rarr;</a>
+      <a href="articles/danda-quarry-project.html" class="btn btn-outline">Read Full Article &rarr;</a>
     </article>
+
+    </div>
   </section>
 
   <section id="contact">
