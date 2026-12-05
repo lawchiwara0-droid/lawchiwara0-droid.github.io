@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Works — Lawson Chiwara</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1e293b; background: #f8fafc; }
+  body.modal-open { overflow: hidden; }
+
+  .topbar { background: #0f3d2e; padding: 12px 16px; }
+  .topbar a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .topbar a:hover { text-decoration: underline; }
+
+  #creative-works { max-width: 960px; margin: 40px auto; padding: 0 16px; }
+  .section-head { border-bottom: 2px solid #0f3d2e; padding-bottom: 8px; margin-bottom: 20px; }
+  .section-head h1 { margin: 0; font-size: 1.5rem; color: #0f3d2e; }
+  .section-head p { margin: 4px 0 0; font-size: 0.92rem; color: #475569; }
+
+  .notice { background: #f1f5f9; border-left: 3px solid #64748b; padding: 10px 14px; font-size: 0.86rem; color: #334155; border-radius: 4px; margin-bottom: 24px; }
+
+  .book { display: flex; flex-wrap: wrap; gap: 24px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .book-cover { flex: 0 0 210px; max-width: 100%; margin: 0 auto; }
+  .book-cover img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); display: block; }
+  .book-info { flex: 1 1 300px; }
+  .tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .book-info h2 { margin: 8px 0 2px; font-size: 1.35rem; color: #0f172a; }
+  .byline { margin: 0 0 8px; font-size: 0.9rem; color: #475569; }
+  blockquote.blurb { font-style: italic; color: #334155; font-size: 0.94rem; line-height: 1.55; border-left: 3px solid #d97706; padding-left: 12px; margin: 12px 0; }
+  .read-label { font-size: 0.88rem; font-weight: 700; color: #0f3d2e; margin: 16px 0 8px; }
+  .story-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .story-buttons button { background: #0f3d2e; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .story-buttons button.title-story { background: #b45309; }
+  .story-buttons button:hover { filter: brightness(1.15); }
+  .story-buttons button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+
+  /* Reader modal */
+  #storyModal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 9999; padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  #storyModal.open { display: block; }
+  .reader { max-width: 680px; margin: 24px auto; background: #fff; border-radius: 10px; padding: 24px; line-height: 1.7; font-size: 1.02rem; color: #1e293b; }
+  .reader-bar { position: sticky; top: 0; display: flex; justify-content: flex-end; background: #fff; padding-bottom: 8px; margin: -8px 0 8px; }
+  .reader-bar button { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  .reader-bar button:focus-visible { outline: 3px solid #0f3d2e; }
+  .reader h3 { margin-top: 0; color: #0f3d2e; }
+  .reader h4 { color: #0f3d2e; margin-bottom: 4px; }
+  .subtitle { font-size: 0.85rem; color: #64748b; margin-top: -10px; }
+  .fiction-tag { font-size: 0.78rem; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 24px; padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><a href="index.html">← Back to main portfolio</a></div>
+
+<section id="creative-works">
+  <div class="section-head">
+    <h1>Creative &amp; Literary Works</h1>
+    <p>Social realism and short fiction exploring everyday life, policy gaps, and resilience across Zimbabwe.</p>
+  </div>
+
+  <p class="notice">The stories on this page are works of fiction. Characters and events are imagined. My professional field research and investigative reporting are on the <a href="index.html">main portfolio page</a>.</p>
+
+  <div class="book">
+    <div class="book-cover">
+      <img src="undocumented-cover.jpg" alt="Cover of Undocumented and Other Stories by Lawson Chiwara" width="900" height="1300">
+    </div>
+
+    <div class="book-info">
+      <span class="tag">Short Story Collection • 2026</span>
+      <h2>Undocumented and Other Stories</h2>
+      <p class="byline">by Lawson Chiwara</p>
+      <blockquote class="blurb">
+        “Undocumented and Other Stories gathers lives that happen off the record. Not hidden, exactly — just unlogged. These are the quiet exits, the small acts of grace, and the heavy undercurrents of policy and poverty that standard ledgers miss.”
+      </blockquote>
+
+      <p class="read-label">Read featured stories (fiction):</p>
+      <div class="story-buttons">
+        <button type="button" onclick="openStory('lost-hours', this)">📖 Lost Hours</button>
+        <button type="button" onclick="openStory('patient', this)">📖 The Patient Who Spoke Too Softly</button>
+        <button type="button" class="title-story" onclick="openStory('undocumented', this)">📖 Undocumented (title story)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reader modal -->
+<div id="storyModal" role="dialog" aria-modal="true" aria-label="Story reader">
+  <div class="reader">
+    <div class="reader-bar"><button type="button" id="closeBtn" onclick="closeStory()">✕ Close</button></div>
+    <div id="storyContent"></div>
+    <p class="fiction-tag">This is a work of fiction. © Lawson Chiwara.</p>
+  </div>
+</div>
+
+<script>
+const STORIES = {
+  "lost-hours": `
+    <h3>Lost Hours</h3>
+    <p class="subtitle">A Story of Policy, Poverty, and Second Chances</p>
+    <h4>Chapter One: The Walk of Shame</h4>
+    <p>Every morning, Shungu steps through the school gates knowing she won't stay. The moment assembly ends, her name is called — one of many students owing tuition. She stands at the front, cheeks burning, while the other learners watch from the corners of their eyes.</p>
+    <p>"You know the rules, Shungu," the school head says, his voice weary rather than unkind.</p>
+    <p>Shungu knows them well. Policy says no child should be sent home for fees, especially those under assistance programmes, yet the school cannot function without money. The toilets need cleaning. The chalk is running out. Last month, a teacher went unpaid.</p>
+    <p>"The funds haven't come," the headmaster mutters, almost to himself. "We're still waiting for last year's disbursement. There's no stationery, no cleaning materials. Nothing."</p>
+    <p>"But the government says we can learn!" Shungu says. Her voice comes out smaller than she intends.</p>
+    <p>"What the Minister says and what we can afford are two different things," he replies. "Go home, child. Come back when the money clears."</p>
+    <p>Outside the gate, Nhamo is already waiting. He was sent out before her. His father never applied for the assistance scheme. He doesn't believe in education — claims that graduates spend years in classrooms only to beg for jobs, while those who hustle on the streets make a living. He told Nhamo to go to school until the fees became a nuisance. They became a nuisance quickly.</p>
+    <p>Nhamo and Shungu exchange a glance. There are no words for the weight they carry. On the first day, they each go home. On the second, Shungu doesn't.</p>
+    <h4>Chapter Two: The Mountain Escape</h4>
+    <p>Shungu veers off the main road and climbs the rocky hills that line the school's eastern boundary. She cannot face her parents — cannot bear the look her mother gives her, the silence her father retreats into, the helplessness in that small house. She finds a flat rock beneath a msasa tree and sits. The distant hum of morning lessons drifts over the hill. A teacher's voice rises and falls. Someone laughs. She pretends she is in there.</p>
+    <p>Nhamo spots her as he passes below and climbs up without asking. He sits a few metres away, arms resting on his knees, and says nothing. Each day, the routine grows familiar. Each day, the loneliness fades a little.</p>
+    <h4>Chapter Three: Love in the Shadows</h4>
+    <p>Their shared hunger, frustration, and helplessness forge an unspoken bond. On the rock beneath the msasa tree, away from the gates that keep rejecting them and the parents who cannot help them, they find in each other the one thing school and home have failed to offer: to be seen, and not sent away. Desperation makes people reckless, and recklessness, in time, becomes a child neither of them planned for.</p>
+    <h4>Chapter Four: The Reckoning</h4>
+    <p>When Shungu's mother finally notices the changes in her daughter, the house that had already lost so much loses its last quiet corner. There are no shouted accusations — only a long, exhausted silence, the kind that settles over families who have run out of ways to be disappointed.</p>
+    <p>Shungu returns to the school gate one final time, not for lessons, but to withdraw formally. The headmaster, who has sent her home so many times before, is the one who now looks away first. Policy, it turns out, has no line for a situation like hers — one she and Nhamo will have to build themselves, unassisted, off any official ledger of second chances.</p>
+  `,
+  "patient": `
+    <h3>The Patient Who Spoke Too Softly</h3>
+    <p>They brought him in just after midday — a man with broken legs and dust still clinging to him, as if the road had not finished with him yet.</p>
+    <p>At first they spoke to him in Shona. <em>"Makadii baba? Titsanangurirei zvaitika… ndepapi panorwadza?"</em></p>
+    <p>He answered slowly. <em>"Ndinorwadziwa mugumbo…"</em> His voice was uneven, as if the words were arriving in pieces.</p>
+    <p>"He is not fully coherent," someone said. They repeated the questions, slower this time. He tried again, but Shona no longer held him properly. Words slipped, returned late, or not at all.</p>
+    <p>They switched to English. "Can you explain what happened?" He nodded too quickly, as if understanding the question were the same as answering it. Then: "I just… want to take care of my child."</p>
+    <p>"Confused," one nurse said. "Possible head injury."</p>
+    <p>He heard them — not the words, but what they were becoming. A category. A conclusion. Shona, then English, then something in between overlapped, weakened each other, and dissolved.</p>
+    <p>Later, a new nurse came on shift. She listened before speaking — not to words, but to strain. She paused, then said quietly: "He is not confused. He is being misread."</p>
+    <p>She turned to him. "What are you trying to say?"</p>
+    <p>"I… child… I must… take care…" Broken. Minimal. True.</p>
+    <p>"He is saying he has a child," she said. "He was injured while trying to reach them."</p>
+    <p>The doctor returned. This time slower. Listening longer. And what had entered as confusion slowly became a story — not complete, but human. For the first time since arriving, he was not being translated into error. Just held inside an understanding that did not demand he become someone else first.</p>
+  `,
+  "undocumented": `
+    <h3>Undocumented</h3>
+    <p>The last thing I remember before the world tilted was the thud of the axle hitting an unseen rut and the smell of diesel and hot metal. One moment I was hunched over the wheel, trying to coax the rig back onto its line; the next, the steering jerked like a puppet's string and the road became a wall rushing up at me. The truck rolled with an animal sound — metal screaming, a chorus of glass — and then everything stopped in a muffled, terrible hush.</p>
+    <p>Outside, the little shopping centre at the crossroads looked like it had come to see the wreck. Before I could call out, someone pried at the shuttered side door. One crate gave with a dull crack and tumbled onto the dust, splitting open — sacks of maize, a scatter of onions, plastic-wrapped bars of soap. The first hands were careful, fingers moving with the speed of practicality, not greed.</p>
+    <p>"Stop!" I croaked, but my voice was thin, lost in the hum of people. Faces turned — curious, hungry, unembarrassed. A man with a sun-leathered face met my eyes. "You all right, boss?" His voice was practical, the question less about me than about whether the crash made today worth something for him and his family.</p>
+    <p>An old woman, face lined like a riverbed, bowed her back and lifted a sack, carrying it down the same crooked path my deliveries used to take. A man with a wheelbarrow loaded it without ceremony and disappeared between the houses. The police would arrive later, the paperwork to follow like a slow shadow. But here, now, the law was a rumor, and the truth was practical: a family with empty pots, a woman with a newborn, an old couple hungry since the rains had failed. I watched my cargo become community.</p>
+    <p>Later, when the crowd thinned, someone came back with water and pressed a tin cup into my palm. "You've had a bad fall, boss," the boy said. It wasn't pity, exactly. It was a ledger balancing itself — what the road had taken from me, the village had quietly written off as its own. No form recorded it, no manifest would ever match what left that truck. It simply happened, the way most things happen out here: unlogged, unwitnessed by any authority that mattered, and undocumented from the very moment the axle struck the rut.</p>
+  `
+};
+
+const modal = document.getElementById("storyModal");
+const content = document.getElementById("storyContent");
+let lastTrigger = null;
+
+function openStory(key, trigger) {
+  lastTrigger = trigger || null;
+  content.innerHTML = STORIES[key];
+  modal.classList.add("open");
+  document.body.classList.add("modal-open");
+  modal.scrollTop = 0;
+  document.getElementById("closeBtn").focus();
+}
+
+function closeStory() {
+  modal.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  if (lastTrigger) lastTrigger.focus();
+}
+
+// Escape key closes the reader
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeStory();
+});
+
+// Clicking the dark backdrop (outside the white reader) closes it too
+modal.addEventListener("click", function (e) {
+  if (e.target === modal) closeStory();
+});
+</script>
+</body>
+</html>
