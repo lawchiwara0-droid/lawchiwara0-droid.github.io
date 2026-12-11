@@ -157,7 +157,18 @@
     .step .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; margin-bottom: 10px; }
     .step h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .step p { font-size: 0.95rem; color: var(--muted); }
-    .project { border-left: 5px solid var(--accent); }
+    .project { border-left: 5px solid var(--pc, var(--accent)); }
+    .p-edu { --pc: #0f3d5e; --ptint: #e6f0fa; }
+    .p-health { --pc: #1d6b57; --ptint: #e3f4ee; }
+    .p-church { --pc: #5e3f8a; --ptint: #efe8f7; }
+    .p-media { --pc: #a85410; --ptint: #fdf0e6; }
+    .picon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; font-size: 1.35rem; background: var(--ptint, #e6f0fa); }
+    .project .badge { background: var(--ptint, #fdf0e6); color: var(--pc, var(--accent)); }
+    .project h4 { color: var(--pc, #102a43); }
+    .project .btn:not(.btn-outline) { background: var(--pc, var(--primary)); }
+    .project .btn-outline { color: var(--pc, var(--primary)); border-color: var(--pc, var(--primary)); }
+    .project .tags li { color: var(--pc, var(--primary)); background: var(--ptint, #e6f0fa); }
+    .pull { border-left: 5px solid var(--accent); background: #fff8ef; border-radius: 0 8px 8px 0; padding: 20px 22px; font-size: 1.12rem; color: #102a43; font-style: italic; }
     .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 4px; }
     .project-head .badge { margin-bottom: 0; }
     .status { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--primary); color: var(--primary); background: #f1f7fc; }
@@ -200,7 +211,7 @@
     <div class="card">
       <p class="lead">Across the classroom, the newsroom and the community, I keep meeting the same kind of problem: important information that is hard to collect, check, analyse or share.</p>
       <p>I am an educator, journalist, writer and digital creator. I use technology and AI-assisted development to build accessible, practical tools that respond to those problems, starting from what schools, institutions and communities actually need rather than from the technology itself.</p>
-      <p>Each project below follows the same path: identify a real-world problem, explore a practical solution, then build and refine a tool to address it. For the longer story of how this work began, see <a href="coding-journey.html">My Coding Journey</a>.</p>
+      <p>The four projects below touch education, hospital administration, church finance and publishing, but the method is the same: identify a real-world problem, explore a practical solution, then build and refine a tool to address it. For the longer story of how this work began, see <a href="coding-journey.html">My Coding Journey</a>.</p>
     </div>
   </section>
 
@@ -230,10 +241,11 @@
     <p style="margin-bottom: 15px; color: var(--muted);">Selected applications from my digital work, from education analytics to institutional workflow.</p>
 
     <!-- ============ PROJECT 1 ============ -->
-    <article class="card project" id="exammetrics">
+    <article class="card project p-edu" id="exammetrics">
       <div class="project-head">
+        <span class="picon" aria-hidden="true">📊</span>
         <span class="badge badge-accent">Education Technology &bull; School Data Analytics</span>
-        <span class="status">Live web application</span>
+        <span class="status">Web app on Google AI Studio</span>
       </div>
       <h3>Zaka ExamMetrics</h3>
       <p class="meta">An offline-first school results analysis and district reporting application designed for Zimbabwean schools</p>
@@ -261,12 +273,13 @@
       </ul>
       <a href="https://zaka-exammetrics.ai.studio/" target="_blank" rel="noopener" class="btn">Open Zaka ExamMetrics &nearr;</a>
       <a href="#contact" class="btn btn-outline">Discuss it for your school</a>
-      <p class="fineprint">Examination results are personal data. Real learner records are kept out of public demonstrations.</p>
+      <p class="fineprint">The link opens the application on Google AI Studio. If it asks you to sign in or is unavailable, contact me and I will arrange a demonstration. Examination results are personal data, so real learner records are kept out of public demonstrations.</p>
     </article>
 
     <!-- ============ PROJECT 2 ============ -->
-    <article class="card project" id="meddesk">
+    <article class="card project p-health" id="meddesk">
       <div class="project-head">
+        <span class="picon" aria-hidden="true">🏥</span>
         <span class="badge badge-accent">Healthcare Administration &bull; Institutional Workflow</span>
         <span class="status dev">Under development</span>
       </div>
@@ -294,20 +307,58 @@
 
       <div class="callout" role="note">
         <h4>About this project</h4>
-        <p>MedDesk NDH is an internal institutional project that is still under development. It is not presented as an officially adopted hospital system. To protect confidentiality, no screenshots, staff details or internal records are shown on this site. Demonstrations are available on request.</p>
+        <p>MedDesk NDH is an internal institutional project that is still under development. It is not presented as an officially adopted hospital system. To protect confidentiality, no screenshots, staff details or internal records are shown on this site. Demonstrations are available by arrangement.</p>
       </div>
       <a href="mailto:lawchiwara0@gmail.com?subject=MedDesk%20NDH%20demonstration%20request" class="btn">Request a Demonstration</a>
       <a href="https://wa.me/263777212895?text=Hello%20Lawson%2C%20I%27d%20like%20to%20see%20a%20demonstration%20of%20MedDesk%20NDH." target="_blank" rel="noopener" class="btn btn-outline">Ask on WhatsApp</a>
     </article>
 
     <!-- ============ PROJECT 3 ============ -->
-    <article class="card project" id="kuvheneka-studio">
+    <article class="card project p-church" id="chechiledger">
       <div class="project-head">
-        <span class="badge badge-accent">Digital Journalism &bull; Editorial Workflow</span>
+        <span class="picon" aria-hidden="true">⛪</span>
+        <span class="badge badge-accent">Financial Technology &bull; Church Administration</span>
+        <span class="status dev">Under development</span>
+      </div>
+      <h3>ChechiLedger</h3>
+      <p class="meta">An offline-first, bilingual Shona-English church and parish finance management application</p>
+
+      <div class="problem">
+        <h4>The problem it addresses</h4>
+        <p>Church treasurers and committees need to keep accurate records of income and expenditure, report to leaders and members, and prepare for audits, often without reliable internet. ChechiLedger is an attempt to make church financial administration more organised, accessible and accountable, with a design informed by the financial and administrative realities of Zimbabwean churches.</p>
+      </div>
+
+      <h4>What it does</h4>
+      <ul class="features">
+        <li><strong>Ten denominational configurations</strong> for Zimbabwean churches.</li>
+        <li><strong>Church and parish financial record management.</strong></li>
+        <li><strong>Bilingual interface,</strong> in Shona and English.</li>
+        <li><strong>Printable English A4 audit reports.</strong></li>
+        <li><strong>Offline-first,</strong> so it can keep working without a connection.</li>
+      </ul>
+      <ul class="tags" aria-label="Project highlights">
+        <li>Shona &amp; English</li>
+        <li>Offline-first</li>
+        <li>Audit reports</li>
+      </ul>
+
+      <div class="callout" role="note">
+        <h4>About this project</h4>
+        <p>ChechiLedger is an independent project that is still under development. It has not been endorsed by any denomination, and no real church financial information is shown on this site. Demonstrations, using sample data, are available by arrangement.</p>
+      </div>
+      <a href="mailto:lawchiwara0@gmail.com?subject=ChechiLedger%20demonstration%20request" class="btn">Request a Demonstration</a>
+      <a href="https://wa.me/263777212895?text=Hello%20Lawson%2C%20I%27d%20like%20to%20see%20a%20demonstration%20of%20ChechiLedger." target="_blank" rel="noopener" class="btn btn-outline">Ask on WhatsApp</a>
+    </article>
+
+    <!-- ============ PROJECT 4 ============ -->
+    <article class="card project p-media" id="kuvheneka-studio">
+      <div class="project-head">
+        <span class="picon" aria-hidden="true">🔦</span>
+        <span class="badge badge-accent">Media Technology &bull; Digital Publishing</span>
         <span class="status dev">In development</span>
       </div>
       <h3>Kuvheneka Editorial Studio</h3>
-      <p class="meta">An editorial desk for preparing and publishing posts to the Kuvheneka WhatsApp Channel</p>
+      <p class="meta">A digital editorial workflow tool developed to support the Kuvheneka WhatsApp Channel</p>
 
       <div class="problem">
         <h4>The problem it addresses</h4>
@@ -328,6 +379,9 @@
         <li>WhatsApp Channels</li>
         <li>Editorial checks</li>
       </ul>
+
+      <h4>Where journalism meets technology</h4>
+      <p>I report for Lowveld Checkpoint and run the Kuvheneka channel. Both depend on checking facts, crediting sources and presenting information clearly. The studio turns those habits into a repeatable workflow, so a small, independent operation can prepare posts faster without lowering its standards.</p>
 
       <div class="callout" role="note">
         <h4>Supports the editor, never replaces one</h4>
@@ -374,6 +428,12 @@
         <h3>Careful with data</h3>
         <p>Learner and staff information is personal. I keep real records, internal documents and sensitive screenshots out of public demonstrations.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="thread">
+    <div class="pull">
+      <p>I am not only someone who writes about problems, teaches people or tells stories. I also use technology to build practical solutions to problems I encounter in the real world.</p>
     </div>
   </section>
 
